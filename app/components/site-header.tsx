@@ -26,6 +26,9 @@ export function SiteHeader() {
           <Link href="/services" onClick={() => setOpen(false)}>
             Services
           </Link>
+          <Link href="/solutions/asset-recovery-realisation" onClick={() => setOpen(false)}>
+            Asset recovery
+          </Link>
           <Link href="/projects" onClick={() => setOpen(false)}>Projects</Link>
           <Link href="/case-studies" onClick={() => setOpen(false)}>
             Case Studies
