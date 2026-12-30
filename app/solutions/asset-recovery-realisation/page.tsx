@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "../../components/site-header";
 import { SiteFooter } from "../../components/site-footer";
+import { RecoveryEnquiryForm } from "./recovery-enquiry-form";
 
 const route = "/solutions/asset-recovery-realisation";
 const origin = "https://www.ogoldy.com";
@@ -145,7 +146,7 @@ export default function AssetRecoveryRealisationPage() {
             <h2 id="recovery-enquiry-heading">Discuss your asset recovery requirement</h2>
             <p>Tell us the asset category, site, approximate inventory and whether you need assessment or recovery. Please do not send confidential records until we agree a secure channel.</p>
           </div>
-          <a className="button button-primary" href="mailto:growth@ogoldy.com?subject=Institutional%20asset%20recovery%20enquiry">Email the Ogoldy team</a>
+          <RecoveryEnquiryForm />
         </section>
       </main>
       <SiteFooter />
