@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/asset-value-estimate",
     "/asset-decision-tool",
     "/privacy",
+    "/solutions/asset-recovery-realisation",
   ];
   return fixed
     .map((url) => ({

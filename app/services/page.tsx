@@ -27,6 +27,11 @@ export default function Services() {
           <ServiceGrid />
         </section>
         <section className="section-shell sector-links services-sector-links"><h2>Solutions by operating environment</h2><div><Link href="/solutions/office-asset-transition">Offices</Link><Link href="/solutions/retail-store-asset-transition">Retail stores</Link><Link href="/solutions/warehouse-asset-transition">Warehouses</Link><Link href="/solutions/factory-industrial-asset-transition">Factories</Link><Link href="/solutions/branch-network-asset-disposal">Branch networks</Link><Link href="/solutions/mall-store-dismantling">Malls</Link><Link href="/solutions/high-street-store-dismantling">High streets</Link><Link href="/solutions/it-park-office-transition">IT parks</Link><Link href="/solutions/sez-asset-transition">SEZs</Link></div></section>
+        <section className="section-shell sector-links" aria-labelledby="lender-solutions">
+          <h2 id="lender-solutions">Asset recovery for financial institutions</h2>
+          <p>From physical asset verification to authorised recovery, custody and realisation support.</p>
+          <div><Link href="/solutions/asset-recovery-realisation">Explore asset recovery for lenders <ArrowRight size={17}/></Link></div>
+        </section>
         <section className="relocation-hub">
           <div className="section-shell">
             <div className="section-heading">

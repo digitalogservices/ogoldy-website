@@ -95,7 +95,8 @@ export function Analytics() {
       const form = (e.target as Element).closest<HTMLFormElement>('form[name="ogoldy-enterprise-enquiry"]');
       if (!form || startedForms.has(form)) return;
       startedForms.add(form);
-      push("form_start", { form_type: new URLSearchParams(location.search).has("decision")
+      push("form_start", { form_type: form.dataset.formType === "asset_recovery" || location.pathname === "/solutions/asset-recovery-realisation"
+        ? "asset_recovery" : new URLSearchParams(location.search).has("decision")
         ? "decision_tool" : location.pathname === "/contact" ? "contact" : "value_estimate" });
     };
     const submitted = (e: Event) => {

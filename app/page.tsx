@@ -15,6 +15,16 @@ export default function Home(){
   <section className="v9-hero"><div className="section-shell"><span className="eyebrow light">Enterprise scrap purchase, asset buyback and dismantling · Pan-India</span><h1>We buy, dismantle and remove <span>enterprise assets.</span></h1><p>Ogoldy buys enterprise scrap and, where commercially viable, old or surplus business assets. We dismantle and remove assets from offices, stores, warehouses and factories across India.</p><div className="button-row"><Link className="button button-primary" href="/contact">Discuss a requirement <ArrowRight size={18}/></Link><Link className="button button-dark" href="/asset-value-estimate">Get a value estimate</Link></div></div></section>
   <section className="section-shell why-ogoldy"><div><span className="eyebrow">Why Ogoldy</span><h2>More than a scrap buyer.</h2><p>Buying scrap or surplus assets is only one possible outcome. Ogoldy can also move assets, hold them in managed custody, redeploy them, liquidate or dispose of them, recycle where required, de-fit and reinstate sites, and keep the movement and handover documented.</p></div><div className="hero-chain" aria-label="Operating chain"><span>Assess</span><i aria-hidden="true">→</i><span>Buy / move</span><i aria-hidden="true">→</i><span>Hold</span><i aria-hidden="true">→</i><span>Redeploy / liquidate</span><i aria-hidden="true">→</i><span>Dispose / recycle</span><i aria-hidden="true">→</i><span>Reinstate</span><i aria-hidden="true">→</i><span>Document</span></div></section>
   <section className="section-shell v6-services"><div className="section-heading"><div><span className="eyebrow">Services</span><h2>Use one scope—or connect the full chain.</h2></div><p>From office de-fitment and industrial relocation to custody, liquidation and reinstatement.</p></div><ServiceGrid limit={6}/><div className="center-link"><Link href="/services">Explore all services <ArrowRight size={17}/></Link></div></section>
+  <section className="section-shell sector-links" aria-labelledby="lender-services">
+    <h2 id="lender-services">For financial institutions</h2>
+    <Link className="service-card" href="/solutions/asset-recovery-realisation">
+      <div>
+        <h3>Physical asset recovery &amp; realisation</h3>
+        <p>Asset verification, technical assessment and authorised recovery support for lenders.</p>
+      </div>
+      <ArrowRight size={17} aria-hidden="true" />
+    </Link>
+  </section>
   <SeeIdleShowcase/>
   <section className="section-shell featured-projects"><div className="section-heading"><div><span className="eyebrow">Flagship projects</span><h2>Proof at enterprise scale.</h2></div><Link href="/projects">View all projects <ArrowRight size={17}/></Link></div><div className="featured-project-grid">{featured.map(p=><Link href={`/projects/${p.slug}`} key={p.slug}><Image src={p.image} alt={p.imageAlt} width={800} height={600}/><span>{p.sector} · {p.location}</span><h3>{p.client}</h3><p>{p.title}</p><div className="fact-row">{p.facts.slice(0,2).map(f=><b key={f}>{f}</b>)}</div></Link>)}</div></section>
   <ScaleCounter/>
