@@ -14,7 +14,12 @@ function safeSource(value: string) {
   return /^[a-z0-9][a-z0-9._-]{0,79}$/i.test(value) && !/^\d{8,}$/.test(value) ? value : "";
 }
 function safePath(value: string) {
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return "";
   try { const url = new URL(value, window.location.origin); return url.origin === window.location.origin ? url.pathname : ""; }
+  catch { return ""; }
+}
+function readAttribution(key: string) {
+  try { return window.sessionStorage.getItem(key) || ""; }
   catch { return ""; }
 }
 export function RecoveryEnquiryForm() {
@@ -29,21 +34,31 @@ export function RecoveryEnquiryForm() {
     if (!contact.email.trim() && !contact.phone.trim()) { setContactError("Enter a business email or phone number."); return; }
     if (contact.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email.trim())) { setContactError("Enter a valid business email."); return; }
     submitting.current = true; setContactError(""); setStatus("sending");
-    const data = new FormData(event.currentTarget);
-    data.set("form-name", formName);
-    data.set("form_type", "asset_recovery");
-    data.set("submitted_at", new Date().toISOString());
-    data.set("marketing_consent", data.get("marketing_consent") === "yes" ? "yes" : "no");
-    data.set("source_page", window.location.pathname);
-    data.set("landing_page", safePath(sessionStorage.getItem("ogoldy_landing") || window.location.pathname));
-    const rawReferrer = sessionStorage.getItem("ogoldy_referrer") || document.referrer;
-    try { const url = new URL(rawReferrer); data.set("referrer", url.origin + url.pathname); }
-    catch { data.set("referrer", ""); }
-    const query = new URLSearchParams(window.location.search);
-    for (const key of ["source", "medium", "campaign", "content", "term"]) {
-      data.set("utm_" + key, safeSource(query.get("utm_" + key) || sessionStorage.getItem("ogoldy_utm_" + key) || ""));
-    }
     try {
+      const data = new FormData(event.currentTarget);
+      data.set("form-name", formName);
+      data.set("form_type", "asset_recovery");
+      data.set("submitted_at", new Date().toISOString());
+      data.set("marketing_consent", data.get("marketing_consent") === "yes" ? "yes" : "no");
+      const pathname = window.location.pathname;
+      data.set("source_page", pathname);
+      data.set("landing_page", safePath(readAttribution("ogoldy_landing")) || pathname);
+      const rawReferrer = readAttribution("ogoldy_referrer");
+      let referrer = "";
+      for (const candidate of [rawReferrer, document.referrer]) {
+        try {
+          const url = new URL(candidate);
+          if (url.protocol !== "https:" && url.protocol !== "http:") continue;
+          referrer = url.origin + url.pathname;
+          break;
+        } catch { /* Skip missing or invalid attribution. */ }
+      }
+      data.set("referrer", referrer);
+      const query = new URLSearchParams(window.location.search);
+      for (const key of ["source", "medium", "campaign", "content", "term"]) {
+        const field = "utm_" + key;
+        data.set(field, safeSource(query.get(field) || "") || safeSource(readAttribution("ogoldy_" + field)));
+      }
       const response = await fetch("/netlify-forms.html", { method: "POST", body: data });
       if (!response.ok) throw new Error("submission-failed");
       document.dispatchEvent(new CustomEvent("ogoldy:lead_submitted", { detail: { formType: "asset_recovery" } }));
