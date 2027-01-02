@@ -199,4 +199,8 @@ export const approvedClients = [
   "Spencer’s",
   "Sify",
   "Inorbit",
+  "The Sleep Company",
+  "Vivriti Capital",
+  "Pramerica Life",
+  "Tata 1mg",
 ];
